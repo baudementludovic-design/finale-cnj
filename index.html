@@ -95,6 +95,44 @@ nav button:focus-visible{outline-offset:-5px}
   #photo-viewer img{height:100%;max-height:none}
 }
 </style>
+<style id="cnjChronometerStyles">
+#cnjChronometer[hidden]{display:none}
+#cnjChronometer{padding-top:20px}
+#cnjChronometer .cnj-chrono-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:178px;width:50%;margin-inline:auto;padding:20px 24px;border:1px solid #00aeda;border-radius:18px;background:radial-gradient(ellipse at 100% 0,rgba(240,40,137,.32) 0%,transparent 63%),linear-gradient(125deg,#007ecc 0%,#00aeda 45%,#17d7e7 100%);box-shadow:0 3px 12px rgba(6,71,123,.07);text-align:center}
+#cnjChronometer .cnj-chrono-heading{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px;padding:5px 10px;border-radius:8px;background:#ffffffcf;color:#082f73}
+#cnjChronometer h2,#cnjChronometer .cnj-chrono-kicker{margin:0;font-size:.76rem;line-height:1.5;font-weight:800;letter-spacing:.065em;text-transform:uppercase;color:#082f73}
+#cnjChronometer .cnj-chrono-heading-separator{font-size:.76rem;color:#b9dcf2}
+#cnjChronometer .cnj-chrono-readout{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%;gap:6px}
+#cnjChronometer .cnj-chrono-digits{display:flex;align-items:center;justify-content:center;gap:9px;max-width:100%}
+#cnjChronometer .cnj-chrono-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:84px;min-height:78px;padding:10px 14px;border:1px solid #ffffff0c;border-radius:11px;background:linear-gradient(135deg,#082f73,#073f9b)}
+#cnjChronometer .cnj-chrono-number{font-size:2rem;font-weight:850;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+#cnjChronometer .cnj-chrono-unit-label{font-size:.58rem;line-height:1.3;font-weight:600;letter-spacing:.075em;text-transform:uppercase;color:#d3e8f9}
+#cnjChronometer .cnj-chrono-colon{font-size:1.75rem;font-weight:800;line-height:1;color:#082f73;transform:translateY(-8px)}
+#cnjChronometer .cnj-chrono-value{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#cnjChronometer .cnj-chrono-prefix{font-size:.94rem;line-height:1.4;font-weight:600;color:#073b78}
+#cnjChronometer .cnj-chrono-prefix[hidden],#cnjChronometer .cnj-chrono-sync-note[hidden]{display:none}
+#cnjChronometer .cnj-chrono-progress{display:none}
+#cnjChronometer .cnj-chrono-duration{display:inline-block;grid-column:3;justify-self:end;text-align:right;color:#073b78;font-size:.72rem;line-height:1.4;font-weight:650;white-space:normal}
+#cnjChronometer .cnj-chrono-duration:empty{display:none}
+#cnjChronometer .cnj-chrono-meta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%;min-width:0}
+#cnjChronometer .cnj-chrono-meta .cnj-chrono-badge{grid-column:2;justify-self:center}
+#cnjChronometer .cnj-chrono-info{grid-column:1;justify-self:start;max-width:100%;min-width:0;text-align:left;color:#073b78;font-size:.72rem;line-height:1.4;font-weight:650;white-space:pre-line;overflow-wrap:anywhere}
+#cnjChronometer .cnj-chrono-info[hidden]{display:none}
+#cnjChronometer .cnj-chrono-badge{display:inline-flex;align-items:center;justify-content:center;padding:5px 13px;border-radius:20px;background:#082f73;color:#fff;font-size:.66rem;font-weight:750;line-height:1.4}
+#cnjChronometer [data-state="running"] .cnj-chrono-badge{background:#16834a;color:#fff}
+#cnjChronometer [data-state="pause"] .cnj-chrono-badge{background:#425f84}
+#cnjChronometer [data-state="pause"] .cnj-chrono-unit{background:#254d78}
+#cnjChronometer [data-state="loading"] .cnj-chrono-badge,#cnjChronometer [data-state="error"] .cnj-chrono-badge{background:#073b78;color:#fff}
+#cnjChronometer [data-state="finished"] .cnj-chrono-badge{background:#e30613}
+#cnjChronometer [data-state="resume"] .cnj-chrono-badge{display:none}
+#cnjChronometer [data-state="resume"] .cnj-chrono-prefix{color:#fff}
+#cnjChronometer [data-state="resume"] .cnj-chrono-digits{display:none}
+#cnjChronometer [data-state="resume"] .cnj-chrono-value{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;overflow-wrap:anywhere;font-size:2.25rem;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+#cnjChronometer .cnj-chrono-sync-note{width:100%;max-width:660px;margin:0;padding-top:9px;border-top:1px solid #073b7825;color:#073b78;font-size:.72rem;line-height:1.4}
+#cnjChronometer .cnj-chrono-unit[hidden],#cnjChronometer .cnj-chrono-colon[hidden],#cnjChronometer .cnj-chrono-kicker[hidden]{display:none}
+@media(max-width:800px){#cnjChronometer .cnj-chrono-card{width:min(100%,610px)}}
+@media(max-width:520px){#cnjChronometer{padding-top:14px}#cnjChronometer .cnj-chrono-card{padding:17px 12px;gap:12px;border-radius:15px}#cnjChronometer h2,#cnjChronometer .cnj-chrono-kicker,#cnjChronometer .cnj-chrono-heading-separator{font-size:.66rem;letter-spacing:.045em}#cnjChronometer .cnj-chrono-digits{gap:7px}#cnjChronometer .cnj-chrono-unit{min-width:0;width:clamp(58px,18vw,78px);min-height:74px;padding:10px 8px;gap:8px;border-radius:9px}#cnjChronometer .cnj-chrono-number{font-size:1.85rem}#cnjChronometer .cnj-chrono-unit-label{font-size:.52rem;letter-spacing:.05em}#cnjChronometer .cnj-chrono-colon{font-size:1.4rem}#cnjChronometer [data-state="resume"] .cnj-chrono-value{font-size:2rem}}
+</style>
 </head>
 <body>
 <header class="hero"><div class="wrap hero-inner">
@@ -109,6 +147,25 @@ nav button:focus-visible{outline-offset:-5px}
 <div class="wrap hero-actions"><a class="direct-youtube" href="https://www.youtube.com/@ffpjpofficiel/streams" target="_blank" rel="noopener">Direct Youtube FFPJP</a>
 <small class="sync-status" id="status" role="status" data-state="loading">Première synchronisation en cours</small></div>
 </header>
+<section class="wrap cnj-chrono-wrap" id="cnjChronometer" hidden aria-label="Chronomètre de la compétition">
+  <div class="cnj-chrono-card" data-state="loading">
+    <div class="cnj-chrono-heading"><h2 id="cnjChronoLabel">Circuit national jeunes - Temps restant</h2></div>
+    <div class="cnj-chrono-readout">
+      <span class="cnj-chrono-prefix" id="cnjChronoPrefix" hidden>Reprise à</span>
+      <span class="cnj-chrono-value" id="cnjChronoValue" role="timer" aria-live="off">—</span>
+      <div class="cnj-chrono-digits" aria-hidden="true">
+        <div class="cnj-chrono-unit" id="cnjChronoHoursUnit"><span class="cnj-chrono-number" id="cnjChronoHours">—</span><span class="cnj-chrono-unit-label">Heures</span></div>
+        <span class="cnj-chrono-colon" id="cnjChronoHoursSeparator">:</span>
+        <div class="cnj-chrono-unit"><span class="cnj-chrono-number" id="cnjChronoMinutes">—</span><span class="cnj-chrono-unit-label">Minutes</span></div>
+        <span class="cnj-chrono-colon">:</span>
+        <div class="cnj-chrono-unit"><span class="cnj-chrono-number" id="cnjChronoSeconds">—</span><span class="cnj-chrono-unit-label">Secondes</span></div>
+      </div>
+      <div class="cnj-chrono-progress" id="cnjChronoProgress" aria-hidden="true"><span id="cnjChronoProgressFill"></span></div>
+    </div>
+    <div class="cnj-chrono-meta"><span class="cnj-chrono-info" id="cnjChronoInfo" hidden></span><span class="cnj-chrono-badge" id="cnjChronoBadge" role="status">Chargement</span><span class="cnj-chrono-duration" id="cnjChronoDuration"></span></div>
+    <p class="cnj-chrono-sync-note" id="cnjChronoSyncNote" role="status" hidden></p>
+  </div>
+</section>
 <main class="wrap">
 <section class="tools" aria-label="Recherche et actualisation">
 <label for="query">Rechercher une équipe ou un joueur</label>
@@ -189,8 +246,9 @@ function parse(sheets,live=true) {
       const a = team(row[offset]), b = team(row[offset+1]);
       const scoresAt = offset + (poolNumber ? 3 : 2);
       const points = [score(row[scoresAt]),score(row[scoresAt+1])];
-      const winner = points.includes(null) ? null : points[0] === 13 && points[1] !== 13 ? 0
-        : points[1] === 13 && points[0] !== 13 ? 1 : null;
+      const [left,right] = points;
+      const decided = points.every(p => p !== null && p <= 13) && left !== right;
+      const winner = decided ? (left > right ? 0 : 1) : null;
       return {title,poolNumber,sides:[a,b],points,winner};
     }
     const pools = [1,2].map(poolNumber => {
@@ -244,7 +302,7 @@ function parse(sheets,live=true) {
     const final = visibleFinals[2];
     return {name,teams:[...teams.values()],rosterTeams,pools,finalGames:visibleFinals,live,poolsDone,
       matches:[...pools.flatMap(p => p.games),...visibleFinals.filter(Boolean)],
-      champion:final && finished(final) ? team(finals[12]?.[10]) : null};
+      champion:final && finished(final) ? final.sides[final.winner] : null};
   });
 }
 
@@ -260,13 +318,14 @@ function teamButton(team,index) {
 function state(game) {
   if (game.points.every(p => p === null)) return 'Score en attente';
   if (game.points.includes(null)) return 'Score incomplet';
-  return game.winner === null ? 'Score saisi' : '';
+  return '';
 }
 function gameCard(game,index) {
+  const status = state(game);
   return `<div class="match">
     ${game.sides.map((entry,i) => `<div class="matchline"><span>${teamButton(entry,index)}</span>
       <span class="score ${game.winner===i?'won':''}">${game.points[i] ?? '–'}</span></div>`).join('')}
-    <small>${html(state(game))}</small>
+    ${status ? `<small>${html(status)}</small>` : ''}
   </div>`;
 }
 function showCategory(index,focus=false) {
@@ -538,6 +597,167 @@ showSearch();
 showDetail();
 refresh();
 setInterval(()=>{if(!document.hidden) refresh();},15000);
+</script>
+<script id="cnjChronometerScript">
+(function(){
+'use strict';
+var chronoSheetURL='https://docs.google.com/spreadsheets/d/1Wgohz2fM7TDkpxaMdcwT9snVANhmtvONqBumrvT42MU/gviz/tq?gid=957294677&headers=0';
+var chronoData=null,chronoReadError=false,chronoRequestBusy=false,chronoPollTimer=null,chronoTickTimer=null;
+var chronoRoot=document.getElementById('cnjChronometer');
+if(!chronoRoot)return;
+var chronoCard=chronoRoot.querySelector('.cnj-chrono-card');
+var chronoElements={label:document.getElementById('cnjChronoLabel'),prefix:document.getElementById('cnjChronoPrefix'),value:document.getElementById('cnjChronoValue'),progress:document.getElementById('cnjChronoProgress'),fill:document.getElementById('cnjChronoProgressFill'),badge:document.getElementById('cnjChronoBadge'),duration:document.getElementById('cnjChronoDuration'),notice:document.getElementById('cnjChronoSyncNote'),hours:document.getElementById('cnjChronoHours'),minutes:document.getElementById('cnjChronoMinutes'),seconds:document.getElementById('cnjChronoSeconds'),hoursUnit:document.getElementById('cnjChronoHoursUnit'),hoursSeparator:document.getElementById('cnjChronoHoursSeparator'),info:document.getElementById('cnjChronoInfo')};
+var chronoParisFormatter=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function chronoBoolean(value){
+  var text=String(value===undefined?'':value).trim().toUpperCase();
+  if(text==='TRUE'||text==='VRAI')return true;
+  if(text==='FALSE'||text==='FAUX')return false;
+  throw new Error('Case du chronomètre illisible');
+}
+function chronoDurationMs(value){
+  var match=String(value||'').trim().match(/^(\d+):(\d{2})(?::(\d{2}))?$/);
+  if(!match||Number(match[2])>59||Number(match[3]||0)>59)return null;
+  return (Number(match[1])*3600+Number(match[2])*60+Number(match[3]||0))*1000;
+}
+function chronoRemainingMs(value){
+  if(value===null||value===undefined||String(value).trim()==='')return null;
+  var number=Number(String(value).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'));
+  return Number.isFinite(number)&&number>=0?number:null;
+}
+function chronoParisDateMs(value){
+  var text=String(value||'').trim();
+  if(!text)return null;
+  if(/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/.test(text)){
+    var iso=Date.parse(text);return Number.isFinite(iso)?iso:null;
+  }
+  var match=text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if(!match)return null;
+  var day=Number(match[1]),month=Number(match[2]),year=Number(match[3]),hour=Number(match[4]),minute=Number(match[5]),second=Number(match[6]||0);
+  if(month<1||month>12||day<1||day>31||hour>23||minute>59||second>59)return null;
+  var desired=Date.UTC(year,month-1,day,hour,minute,second),stamp=desired;
+  function wallTime(t){
+    var parts={};chronoParisFormatter.formatToParts(new Date(t)).forEach(function(part){if(part.type!=='literal')parts[part.type]=Number(part.value)});
+    return Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
+  }
+  for(var i=0;i<3;i++){var difference=wallTime(stamp)-desired;if(difference===0)break;stamp-=difference}
+  var calendar=new Date(desired);
+  if(calendar.getUTCFullYear()!==year||calendar.getUTCMonth()!==month-1||calendar.getUTCDate()!==day||wallTime(stamp)!==desired)return null;
+  return stamp;
+}
+function chronoJSONPTable(range){
+  return new Promise(function(resolve,reject){
+    var cb='__cnjChrono_'+Date.now()+'_'+Math.floor(Math.random()*1e9),script=document.createElement('script'),done=false;
+    var timeout=setTimeout(function(){finish(null)},15000);
+    function finish(table){
+      if(done)return;done=true;clearTimeout(timeout);
+      window[cb]=function(){};setTimeout(function(){try{delete window[cb]}catch(e){}},60000);
+      if(script.parentNode)script.parentNode.removeChild(script);
+      if(table)resolve(table);else reject(new Error('Lecture du chronomètre indisponible'));
+    }
+    window[cb]=function(response){
+      if(!response||response.status!=='ok'||!response.table||!Array.isArray(response.table.rows)){finish(null);return}
+      finish(response.table);
+    };
+    script.onerror=function(){finish(null)};
+    script.src=chronoSheetURL+'&range='+encodeURIComponent(range)+'&tqx='+encodeURIComponent('out:json;responseHandler:'+cb)+'&_='+Date.now();
+    document.head.appendChild(script);
+  });
+}
+function chronoReadCell(range,rawNumber){
+  return chronoJSONPTable(range).then(function(table){
+    var cell=table.rows[0]&&table.rows[0].c&&table.rows[0].c[0];if(!cell||cell.v===null||cell.v===undefined)return '';
+    if(rawNumber&&typeof cell.v==='number')return cell.v;
+    if(cell.f!==undefined&&!(range==='B6:B6'&&/^Date\(/.test(cell.v)))return cell.f;
+    if(Array.isArray(cell.v))return cell.v.slice(0,3).map(function(number){return String(number).padStart(2,'0')}).join(':');
+    var match=typeof cell.v==='string'&&cell.v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/);
+    if(match)return [match[3],Number(match[2])+1].map(function(number){return String(number).padStart(2,'0')}).join('/')+'/'+match[1]+' '+[match[4]||0,match[5]||0,match[6]||0].map(function(number){return String(number).padStart(2,'0')}).join(':');
+    return cell.v;
+  });
+}
+function chronoReadSheet(){
+  return Promise.all([chronoJSONPTable('A3:B9'),chronoReadCell('B10:B10').catch(function(){return chronoData?chronoData.infoText||'':''})]).then(function(results){
+    var table=results[0],infoText=String(results[1]===null||results[1]===undefined?'':results[1]).trim();
+    var controls={};table.rows.forEach(function(row){
+      var label=row.c&&row.c[0]&&row.c[0].v,key=String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+      if(key==='demarrer'||key==='pause'||key==='afficher')controls[key]=row.c[1]?row.c[1].v:undefined;
+    });
+    var state={durationMs:0,started:chronoBoolean(controls.demarrer),paused:chronoBoolean(controls.pause),endMs:null,remainingMs:null,resumeTime:'',showResume:chronoBoolean(controls.afficher),infoText:infoText};
+    if(!state.started&&!state.paused&&state.showResume)return chronoReadCell('B8:B8').then(function(value){state.resumeTime=String(value||'').trim();return state});
+    if(!state.started&&!state.paused)return state;
+    return Promise.all([chronoReadCell('B2:B2'),chronoReadCell(state.paused?'B7:B7':'B6:B6',state.paused)]).then(function(values){
+      state.durationMs=chronoDurationMs(values[0]);if(state.durationMs===null)throw new Error('Durée du chronomètre illisible');
+      if(state.paused)state.remainingMs=chronoRemainingMs(values[1]);else state.endMs=chronoParisDateMs(values[1]);
+      return state;
+    });
+  });
+}
+function chronoFormatInitialDuration(ms){
+  var total=Math.max(0,Math.round(ms/1000)),hours=Math.floor(total/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
+  var text=(hours?hours+'h':'')+(minutes?(hours?String(minutes).padStart(2,'0'):minutes)+'min':'');
+  if(seconds)text+=(text&&seconds<10?'0':'')+seconds+'s';
+  return text||'0min';
+}
+function chronoFormatDuration(ms){
+  var seconds=Math.max(0,Math.ceil(ms/1000));
+  return [Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(function(number){return String(number).padStart(2,'0')}).join(':');
+}
+function chronoPresentation(state,now){
+  if(!state)return {mode:chronoReadError?'error':'hidden',value:'—',badge:'Indisponible',label:'Chronomètre',remaining:null};
+  if(!state.started&&!state.paused&&state.showResume)return {mode:'resume',value:state.resumeTime||'—',badge:'Reprise',label:'Reprise prévue',remaining:null};
+  if(state.paused)return {mode:'pause',value:state.remainingMs===null?'—':chronoFormatDuration(state.remainingMs),badge:'Pause',label:'Temps restant',remaining:state.remainingMs};
+  if(state.started){
+    if(state.endMs===null)return {mode:'loading',value:'—',badge:'Démarrage…',label:'Temps restant',remaining:null};
+    var remaining=Math.max(0,state.endMs-now);
+    return {mode:remaining===0?'finished':'running',value:chronoFormatDuration(remaining),badge:remaining===0?'Temps écoulé':'En cours',label:remaining===0?'Temps écoulé':'Temps restant',remaining:remaining};
+  }
+  return {mode:'hidden',value:'—',badge:'En attente',label:'Temps restant',remaining:null};
+}
+function chronoSetText(element,text){if(element.textContent!==text)element.textContent=text}
+function renderChronometerDigits(value){
+  var match=String(value).match(/^(\d+):(\d{2}):(\d{2})$/);
+  chronoSetText(chronoElements.hours,match?match[1]:'—');
+  chronoSetText(chronoElements.minutes,match?match[2]:'—');
+  chronoSetText(chronoElements.seconds,match?match[3]:'—');
+  var showHours=match?Number(match[1])>0:!!(chronoData&&chronoData.durationMs>=3600000);
+  chronoElements.hoursUnit.hidden=!showHours;chronoElements.hoursSeparator.hidden=!showHours;
+}
+function renderChronometer(){
+  var view=chronoPresentation(chronoData,Date.now());
+  chronoRoot.hidden=view.mode==='hidden';
+  if(chronoRoot.hidden)return;
+  chronoCard.setAttribute('data-state',view.mode);
+  var resumeAt=view.mode==='resume'&&/^\d{1,2}\s*(?:h|:)/i.test(view.value);
+  var label=view.mode==='resume'&&!resumeAt?'':view.label;
+  chronoSetText(chronoElements.label,'Circuit national jeunes'+(label?' - '+label:''));
+  chronoSetText(chronoElements.value,view.value);renderChronometerDigits(view.value);chronoSetText(chronoElements.badge,view.badge);
+  chronoElements.prefix.hidden=!resumeAt;
+  var hasProgress=chronoData&&view.remaining!==null&&chronoData.durationMs>0&&view.mode!=='resume';
+  chronoElements.progress.hidden=!hasProgress;
+  chronoElements.fill.style.width=hasProgress?(Math.max(0,Math.min(1,view.remaining/chronoData.durationMs))*100)+'%':'0%';
+  chronoSetText(chronoElements.duration,chronoData&&view.mode!=='resume'?'Durée : '+chronoFormatInitialDuration(chronoData.durationMs):'');
+  chronoSetText(chronoElements.info,chronoData?chronoData.infoText||'':'');chronoElements.info.hidden=chronoElements.info.textContent==='';
+  chronoElements.notice.hidden=!chronoReadError;
+  chronoSetText(chronoElements.notice,chronoReadError?(chronoData?'Actualisation momentanément indisponible. Le dernier état chargé reste affiché.':'Lecture du chronomètre indisponible. Une nouvelle tentative suivra.'):'');
+}
+function scheduleChronometerPoll(){
+  clearTimeout(chronoPollTimer);chronoPollTimer=null;
+  if(!document.hidden)chronoPollTimer=setTimeout(loadChronometer,5000);
+}
+function loadChronometer(){
+  if(chronoRequestBusy)return Promise.resolve(false);
+  clearTimeout(chronoPollTimer);chronoPollTimer=null;chronoRequestBusy=true;
+  return chronoReadSheet().then(function(state){chronoData=state;chronoReadError=false;return true}).catch(function(){chronoReadError=true;return false}).finally(function(){
+    chronoRequestBusy=false;renderChronometer();scheduleChronometerPoll();
+  });
+}
+function startChronometerTicks(){clearInterval(chronoTickTimer);chronoTickTimer=null;if(!document.hidden)chronoTickTimer=setInterval(renderChronometer,1000)}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){clearInterval(chronoTickTimer);chronoTickTimer=null;clearTimeout(chronoPollTimer);chronoPollTimer=null}
+  else{renderChronometer();startChronometerTicks();loadChronometer()}
+});
+window.addEventListener('online',function(){if(!document.hidden)loadChronometer()});
+renderChronometer();startChronometerTicks();loadChronometer();
+})();
 </script>
 </body>
 </html>
