@@ -48,6 +48,7 @@ nav button:focus-visible{outline-offset:-5px}
 .team-roster ul{margin:4px 0 12px;padding-left:22px}
 .team-roster p{margin:0}
 .tag,.score,th{background:#e8f7fb}
+.match-live{margin-top:5px;background:rgba(0,164,203,.15);color:var(--blue);border-left:3px solid #008cb5;padding:2px 8px}
 .won{background:var(--blue);color:white}
 @media(max-width:680px){
   .wrap{width:calc(100% - 24px)}
@@ -61,6 +62,14 @@ nav button:focus-visible{outline-offset:-5px}
 .hero-logos{display:flex;align-items:center;gap:18px;flex-shrink:0}
 .hero-ffpjp{height:92px;width:auto;object-fit:contain}
 .hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:12px}
+@media(min-width:850px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:18px;padding-inline:max(24px,calc((100% - 1200px)/2))}
+  .hero-inner,.hero-actions{width:auto;margin:0}
+}
+@media(max-width:849.98px){
+  .hero{padding-block:15px 12px}
+  .hero-actions{margin-top:4px;gap:3px}
+}
 .sync-status{display:flex;align-items:center;gap:7px;padding:3px 8px;border-radius:5px;color:white;font-size:.72rem}
 .sync-status::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d58;box-shadow:0 0 0 1px #fff9}
 .sync-status[data-state="ok"]::before{background:#48e888}
@@ -69,14 +78,24 @@ nav button:focus-visible{outline-offset:-5px}
 .rank-note{display:table;margin:3px 0;padding:2px 7px;border-radius:4px;border-left:3px solid #008cb5;background:rgba(0,164,203,.15);color:#123573;font-size:.78rem;font-weight:750}
 .team-photo{display:block;margin:0 auto 16px;text-align:center}
 .team-photo img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:auto;border-radius:10px}
-.final-main{background:linear-gradient(120deg,rgba(253,246,225,.95),rgba(250,237,196,.92));border:1px solid #d6bc74;border-top:5px solid #b68b31;color:var(--ink);margin-bottom:14px;padding:clamp(16px,4vw,30px)}
+.final-main{background:radial-gradient(ellipse at 100% 0,#00a9c5,transparent 58%),linear-gradient(115deg,var(--blue),#00659e 62%,#007d9b);border:1px solid #00659e;border-top:5px solid #00bfd6;color:white;margin-bottom:14px;padding:clamp(16px,4vw,30px)}
 .final-main h3{font-size:clamp(1.45rem,4vw,2.1rem)}
-.final-main .match{border:1px solid #e8d8ae;border-radius:10px;background:#fffdf7;padding:10px 14px}
+.final-main .match{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:10px 14px}
 .final-main .link,.final-main small{color:var(--blue)}
 .final-main .score{color:var(--ink);font-size:1.25rem}
 .final-main .score.won{background:var(--blue);color:white}
-.final-main .champion{border-left:3px solid var(--light);padding:0 0 0 10px;margin:12px 0 0}
-.final-main .champion strong{font-size:1rem}
+.final-main .champion{display:flex;align-items:center;justify-content:space-between;gap:18px;border:0;margin:0 0 20px}
+.final-main .champion h3{display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 10px;background:#dcf8fc;color:var(--blue);font-size:.85rem;border-radius:8px}
+.final-main .champion strong .link{color:white;font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;font-weight:800;margin:9px 0 6px}
+.final-main .champion ul{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:0;font-weight:600}
+.final-main .champion li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:middle;border-radius:50%;background:#61e5f2}
+.final-main .team-photo{flex:0 0 35%;min-width:0;margin:0;color:white}
+.final-main .team-photo img{max-height:230px;border:2px solid #ffffff94}
+@media(max-width:680px){
+  .final-main .champion{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
+  .final-main .champion ul{flex-direction:column}
+  .final-main .team-photo{flex:auto}
+}
 .final-third{border-top:4px solid var(--light);background:#effaff;margin-bottom:14px}
 .final-third h3{font-size:1.25rem}
 .finals-others{margin-bottom:14px}
@@ -85,6 +104,7 @@ nav button:focus-visible{outline-offset:-5px}
   .hero-ffpjp{height:clamp(29px,10vw,62px)}
   .hero-logos .hero-logo{height:clamp(44px,14vw,90px)}
 }
+.rank-note.pending{border-left-color:var(--red);background:rgba(229,0,36,.15);color:#831126}
 .team-photo img{cursor:zoom-in}
 #photo-viewer{padding:0;border:0;border-radius:12px;width:50vw;background:#102039;color:white;overflow:hidden}
 #photo-viewer::backdrop{background:rgba(10,20,36,.82)}
@@ -168,7 +188,7 @@ nav button:focus-visible{outline-offset:-5px}
 </section>
 <main class="wrap">
 <section class="tools" aria-label="Recherche et actualisation">
-<label for="query">Rechercher une équipe ou un joueur</label>
+<label for="query">Rechercher une équipe</label>
 <div class="search"><input id="query" type="search" autocomplete="off" placeholder="Nom, prénom ou numéro d’équipe"><button id="clear" type="button" hidden>Effacer</button></div>
 </section>
 <section class="results" id="results" aria-label="Résultats de recherche" hidden></section>
@@ -315,8 +335,16 @@ let selection = null;
 function teamButton(team,index) {
   return team ? `<button class="link" data-team="${index}:${team.id}">${html(team.name)}</button>` : 'Équipe à déterminer';
 }
-function state(game) {
-  if (game.points.every(p => p === null)) return 'Score en attente';
+function state(game,pools) {
+  if (game.points.every(p => p === null)) {
+    if (!game.sides.every(Boolean)) return '';
+    if (pools && game.poolNumber) {
+      const games = pools[game.poolNumber-1].games;
+      const pos = Math.floor(games.indexOf(game)/2)*2;
+      if (!visiblePoolGames(games,pos).includes(game)) return '';
+    }
+    return '<span class="tag match-live">En cours</span>';
+  }
   if (game.points.includes(null)) return 'Score incomplet';
   return '';
 }
@@ -325,7 +353,7 @@ function gameCard(game,index) {
   return `<div class="match">
     ${game.sides.map((entry,i) => `<div class="matchline"><span>${teamButton(entry,index)}</span>
       <span class="score ${game.winner===i?'won':''}">${game.points[i] ?? '–'}</span></div>`).join('')}
-    ${status ? `<small>${html(status)}</small>` : ''}
+    ${status ? `<small>${status}</small>` : ''}
   </div>`;
 }
 function showCategory(index,focus=false) {
@@ -362,10 +390,17 @@ function showPhase() {
   byId('phase-content').innerHTML = phase === 'finals' ? `
     <div class="section"><h2>Phase finale</h2>
       ${final ? `<article class="card final-main">
-        <h3>${final.title}</h3>
+        ${c.champion ? `<div class="champion">
+          <div>
+            <h3><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 3v6m-4 0h8"/></svg>Vainqueur de la finale · ${c.name}s</h3>
+            <strong>${teamButton(c.champion,index)}</strong>
+            <ul>${c.champion.players.map(player => `<li>${html(player)}</li>`).join('')}</ul>
+          </div>
+          ${c.champion.photo ? `<a class="team-photo" href="${html(c.champion.photo.link)}" target="_blank" rel="noopener">
+            <img src="${html(c.champion.photo.src)}" alt="Photo de l’équipe · ${html(c.champion.name)}" referrerpolicy="no-referrer">
+            <span hidden>Voir la photo sur Google Drive</span></a>` : ''}
+        </div>` : `<h3>${final.title}</h3>`}
         ${gameCard(final,index)}
-        ${c.champion ? `<div class="champion"><span class="tag">Vainqueur · ${c.name}s</span>
-          <strong>${teamButton(c.champion,index)}</strong>${html(c.champion.players.join(' · '))}</div>` : ''}
       </article>` : ''}
       ${c.finalGames[3] ? `<article class="card final-third"><h3>${c.finalGames[3].title}</h3>${gameCard(c.finalGames[3],index)}</article>` : ''}
       ${!c.finalGames.some(Boolean) ? `<p class="card">${!c.live ? 'En attente des données du classeur.' : c.poolsDone ? 'En attente des affiches de la phase finale.' : 'En attente des résultats des trois tours dans les deux poules.'}</p>` : ''}
@@ -380,7 +415,7 @@ function showPhase() {
     <div class="section"><h2>Phase de poules</h2><div class="grid">
       ${c.pools.map((p,i) => `<article class="card"><h3>Poule ${i+1}</h3>
         ${p.ranks.length ? `<table aria-label="Classement de la poule ${i+1}"><thead><tr><th>Rang</th><th>Équipe</th><th>Pts</th></tr></thead><tbody>
-          ${p.ranks.map(r => `<tr><td>${r.rank}</td><td>${teamButton(r.team,index)}${r.note ? `<small class="rank-note">${html(r.note)}</small>` : ''}</td><td>${r.points ?? '–'}</td></tr>`).join('')}
+          ${p.ranks.map(r => `<tr><td>${r.rank}</td><td>${teamButton(r.team,index)}${r.note ? `<small class="rank-note${r.note === 'En attente de départage' ? ' pending' : ''}">${html(r.note)}</small>` : ''}</td><td>${r.points ?? '–'}</td></tr>`).join('')}
         </tbody></table>` : ''}
         ${[0,2,4].map(pos => {
           const games = visiblePoolGames(p.games,pos);
@@ -396,27 +431,30 @@ function showSearch() {
   node.hidden = !tokens.length;
   if (!tokens.length) return;
   const matches = text => tokens.every(t => normalize(text).includes(t));
-  const results = data.flatMap((c,index) => c.teams.flatMap(t => [
-    ...(matches(t.name+' équipe '+t.id) ? [{index,t,label:t.name,kind:'Équipe'}] : []),
-    ...t.players.filter(matches).map(player => ({index,t,label:player,kind:'Joueur',player}))
-  ]));
+  const teamNumber = tokens.join(' ').match(/^(?:(?:eq|equipe) *)?(?:(?:numero|no|n) *)?(\d+)$/);
+  const results = data.flatMap((c,index) => c.teams.flatMap(t => {
+    if (teamNumber) return t.id === Number(teamNumber[1]) ? [{index,t,label:t.name,kind:'Équipe'}] : [];
+    return t.players.filter(matches).map(player => ({index,t,label:player,kind:'Joueur',player}));
+  }));
   node.innerHTML = `<h2>Résultats de recherche</h2>${results.length ? `<div class="result-buttons">
     ${results.map(r => `<button data-team="${r.index}:${r.t.id}" ${r.player ? `data-player="${html(r.player)}"` : ''}>
       ${html(r.label)}<small>${r.kind} · ${categories[r.index]}s${r.player ? ' · '+html(r.t.name) : ''}</small>
     </button>`).join('')}</div>` : '<p>Aucun résultat dans les trois catégories.</p>'}`;
 }
-byId('detail').addEventListener('error',event => {
+document.querySelector('main').addEventListener('error',event => {
   if (event.target.matches('.team-photo img')) {
     event.target.hidden = true;
     event.target.nextElementSibling.hidden = false;
   }
 },true);
 const viewer=byId('photo-viewer');
-byId('detail').addEventListener('click',event => {
+let photoOrigin = 'detail';
+document.querySelector('main').addEventListener('click',event => {
   const link=event.target.closest('.team-photo');
   const thumbnail=link?.querySelector('img');
   if (!thumbnail || thumbnail.hidden) return;
   event.preventDefault();
+  photoOrigin = link.closest('.champion') ? 'phase-content' : 'detail';
   const image=viewer.querySelector('img');
   image.src=thumbnail.currentSrc || thumbnail.src;
   image.alt=thumbnail.alt;
@@ -426,7 +464,7 @@ byId('close-photo').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('click',event => {
   if (event.target===viewer) viewer.close();
 });
-viewer.addEventListener('close',()=>byId('detail').querySelector('.team-photo')?.focus({preventScroll:true}));
+viewer.addEventListener('close',()=>byId(photoOrigin).querySelector('.team-photo')?.focus({preventScroll:true}));
 function showDetail(focus=false) {
   const node = byId('detail');
   if (!selection) {node.hidden=true;return;}
@@ -437,7 +475,7 @@ function showDetail(focus=false) {
   const rank = c.pools.flatMap((p,i)=>p.ranks.map(r=>({...r,pool:i+1}))).find(r=>r.team===t);
   node.hidden=false;
   node.innerHTML = `<div class="card">
-    ${!player && t.photo ? `<a class="team-photo" href="${html(t.photo.link)}" target="_blank" rel="noopener">
+    ${t.photo ? `<a class="team-photo" href="${html(t.photo.link)}" target="_blank" rel="noopener">
       <img src="${html(t.photo.src)}" alt="Photo de l’équipe · ${html(t.name)}" referrerpolicy="no-referrer">
       <span hidden>Voir la photo sur Google Drive</span></a>` : ''}
     <div class="detail-head"><div><span class="tag">${c.name}s</span><h2 tabindex="-1">${html(player || t.name)}</h2></div>
@@ -447,7 +485,7 @@ function showDetail(focus=false) {
     <h3>${player?'Parties et adversaires':'Parcours de l’équipe'}</h3>
     ${games.length ? games.map(g => {
       const side=g.sides.indexOf(t), opp=g.sides[1-side];
-      const outcome=!g.points.includes(null)&&g.winner!==null ? (g.winner===side?'Victoire':'Défaite') : state(g);
+      const outcome=!g.points.includes(null)&&g.winner!==null ? (g.winner===side?'Victoire':'Défaite') : state(g,c.pools);
       return `<div class="match"><div class="matchline">
         <strong>${g.poolNumber ? 'Poule '+g.poolNumber+' · ' : ''}${g.title}</strong>
         <span class="score">${g.points[side] ?? '–'} – ${g.points[1-side] ?? '–'}</span></div>
@@ -596,7 +634,7 @@ showCategory(active);
 showSearch();
 showDetail();
 refresh();
-setInterval(()=>{if(!document.hidden) refresh();},15000);
+setInterval(()=>{if(!document.hidden) refresh();},5000);
 </script>
 <script id="cnjChronometerScript">
 (function(){
