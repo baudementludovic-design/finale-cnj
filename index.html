@@ -305,7 +305,7 @@ function parse(sheets,live=true) {
       const games = [13,17,21].flatMap((row,turn) => [row,row+1].map(i =>
         match(pool[i] ?? [],offset,'Partie '+(turn+1),poolNumber)));
       const members = new Set([7,8,9,10].map(row => team(pool[row]?.[offset+1])).filter(Boolean));
-      const sheetOrder = [27,28,29,30].map(row => team(pool[row]?.[offset+1]));
+      const sheetOrder = games.some(finished) ? [27,28,29,30].map(row => team(pool[row]?.[offset+1])) : [];
       const pointsByTeam = new Map(
         [...new Set([...sheetOrder.filter(entry => members.has(entry)),...members])].map(entry => [entry,0])
       );
